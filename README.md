@@ -32,7 +32,7 @@ You also need a human STAR index, plus a mouse STAR index for PDX samples. The h
 ## Usage
 
 ```bash
-chmod +x rnaseq_process.sh
+chmod +x RNAseq_process.sh
 
 # PDX sample
 ./RNAseq_process.sh -1 S1_R1.fastq.gz -2 S1_R2.fastq.gz -s S1 \
