@@ -1,6 +1,5 @@
 # NGS_processing_pipeline
-## PDX RNA-seq preprocessing
-
+## PDX RNA-seq processing
 `rnaseq_pdx_process.sh` processes one paired-end sample from a patient-derived xenograft (PDX).
 
 ## Steps
