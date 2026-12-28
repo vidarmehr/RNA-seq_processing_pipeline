@@ -1,5 +1,5 @@
 # NGS_processing_pipeline
-`rnaseq_process.sh` processes one paired-end sample from a patient-derived xenograft (PDX) or a non-PDX source.
+`RNAseq_process.sh` processes one paired-end sample from a patient-derived xenograft (PDX) or a non-PDX source.
 
 ## Steps
 
@@ -35,11 +35,11 @@ You also need a human STAR index, plus a mouse STAR index for PDX samples. The h
 chmod +x rnaseq_process.sh
 
 # PDX sample
-./rnaseq_process.sh -1 S1_R1.fastq.gz -2 S1_R2.fastq.gz -s S1 \
+./RNAseq_process.sh -1 S1_R1.fastq.gz -2 S1_R2.fastq.gz -s S1 \
   -o results -i refs -H star_human -M star_mouse -t 16 -m 2
 
 # Non-PDX sample
-./rnaseq_preprocess.sh -1 S2_R1.fastq.gz -2 S2_R2.fastq.gz -s S2 \
+./RNAseq_preprocess.sh -1 S2_R1.fastq.gz -2 S2_R2.fastq.gz -s S2 \
   -o results -i refs -H star_human -n
 ```
 
