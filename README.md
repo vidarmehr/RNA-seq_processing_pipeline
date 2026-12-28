@@ -1,22 +1,21 @@
 # NGS_processing_pipeline
-## PDX RNA-seq processing
-`rnaseq_pdx_process.sh` processes one paired-end sample from a patient-derived xenograft (PDX).
+`rnaseq_process.sh` processes one paired-end sample from a patient-derived xenograft (PDX) or a non-PDX source.
 
 ## Steps
 
 1. FastQC on raw reads
 2. Adapter and quality trimming (Trimmomatic)
 3. FastQC on trimmed reads
-4. Alignment to human and to mouse genomes (STAR)
-5. Removal of mouse reads (XenofilteR)
+4. Alignment to the human genome, and for PDX also the mouse genome (STAR)
+5. Removal of mouse reads, PDX only (XenofilteR)
 6. RNA-seq metrics (Picard)
-7. Read counting (HTSeq-count)
+7. Gene counting (HTSeq-count)
 8. Alignment statistics (samtools stats and flagstat)
 
 ## Requirements
 
 - On `PATH`: `fastqc`, `java`, `STAR`, `Rscript`, `htseq-count`, `samtools`
-- R package `XenofilteR`
+- R package `XenofilteR` (PDX only, as is `Rscript`)
 - Picard, with `PICARDHOME` set to the folder containing `picard.jar`
 - Trimmomatic 0.39. To use a different jar, set `TRIMMOMATIC_JAR`.
 
@@ -28,15 +27,20 @@ The input folder (`-i`) must contain:
 - `refFlat.txt`
 - `gencode.v38.primary_assembly.annotation.gtf`
 
-You also need one STAR index for human and one for mouse. The human annotation and refFlat file must match the human index (same genome build and chromosome names).
+You also need a human STAR index, plus a mouse STAR index for PDX samples. The human annotation and refFlat file must match the human index (same genome build and chromosome names).
 
 ## Usage
 
 ```bash
-chmod +x rnaseq_preprocess.sh
+chmod +x rnaseq_process.sh
 
-./rnaseq_pdx_process.sh -1 S1_R1.fastq.gz -2 S1_R2.fastq.gz -s S1 \
+# PDX sample
+./rnaseq_process.sh -1 S1_R1.fastq.gz -2 S1_R2.fastq.gz -s S1 \
   -o results -i refs -H star_human -M star_mouse -t 16 -m 2
+
+# Non-PDX sample
+./rnaseq_preprocess.sh -1 S2_R1.fastq.gz -2 S2_R2.fastq.gz -s S2 \
+  -o results -i refs -H star_human -n
 ```
 
 | Option | Meaning | Default |
@@ -45,7 +49,9 @@ chmod +x rnaseq_preprocess.sh
 | `-s` | Sample name | required |
 | `-o` | Output folder | required |
 | `-i` | Reference input folder | required |
-| `-H`, `-M` | Human and mouse STAR index folders | required |
+| `-H` | Human STAR index folder | required |
+| `-M` | Mouse STAR index folder | required for PDX |
+| `-n` | Non-PDX: human alignment only | off |
 | `-t` | Number of threads | 8 |
 | `-m` | STAR mapping: 1 = one-pass, 2 = two-pass | 2 |
 | `-h` | Show help | |
@@ -72,4 +78,4 @@ results/
 
 - The script stops at the first failed step. Running it again starts from the beginning; use a fresh output folder or remove the sample's old folder first.
 - Counting and metrics assume a reverse-stranded library.
-- Both genomes are always aligned, so the script is intended for PDX samples only.
+- For non-PDX samples the final BAM is `<sample>_aligned.sortedByCoord.bam`, and there are no mouse alignment or XenofilteR folders.
