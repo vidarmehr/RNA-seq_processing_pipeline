@@ -11,7 +11,7 @@
 4. Alignment to human and to mouse genomes (STAR)
 5. Removal of mouse reads (XenofilteR)
 6. RNA-seq metrics (Picard)
-7. Gene counting (HTSeq-count)
+7. Read counting (HTSeq-count)
 8. Alignment statistics (samtools stats and flagstat)
 
 ## Requirements
