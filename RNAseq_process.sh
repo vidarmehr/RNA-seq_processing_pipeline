@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# RNA-seq preprocessing (PDX or non-PDX) for one paired-end sample:
+# RNA-seq processing (PDX or non-PDX) for one paired-end sample:
 # FastQC -> Trimmomatic -> FastQC -> STAR (human; PDX also mouse + XenofilteR)
 # -> Picard metrics -> HTSeq-count -> samtools stats/flagstat
 set -euo pipefail
