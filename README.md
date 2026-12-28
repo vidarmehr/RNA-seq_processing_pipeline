@@ -36,7 +36,7 @@ You also need one STAR index for human and one for mouse. The human annotation a
 ```bash
 chmod +x rnaseq_preprocess.sh
 
-./rnaseq_preprocess.sh -1 S1_R1.fastq.gz -2 S1_R2.fastq.gz -s S1 \
+./rnaseq_pdx_process.sh -1 S1_R1.fastq.gz -2 S1_R2.fastq.gz -s S1 \
   -o results -i refs -H star_human -M star_mouse -t 16 -m 2
 ```
 
